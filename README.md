@@ -1,65 +1,109 @@
-# SpendAI - Expense Tracker
+# SpendAI: AI-Powered Expense Tracker
 
-An intelligent expense tracking and personal finance application built with Next.js, React, and Tailwind CSS. Log expenses using natural language, analyze monthly spending trends, and interact with an AI financial assistant.
+SpendAI is a full-stack personal finance app. Log expenses in plain English, track every account and card in one place, and ask an AI assistant questions about your spending.
 
----
+> **Example:** type *"I spent 200 rs on Blinkit"* and SpendAI parses the amount, merchant and category and records the transaction for you.
 
-## 📺 YouTube Playlist
-Watch the full project build and walkthrough here:  
-👉 **[Watch the YouTube Playlist](https://www.youtube.com/playlist?list=PLtpw--JmgzO0RK9PfzPV3rOMi3Qnac9Ks)**
+## Screenshots
 
----
-
-## 📸 Screenshots
-
-| Landing Page | Dashboard Page |
+| Landing Page | Dashboard |
 | :---: | :---: |
-| ![Landing Page](./extras/screenshots/ai-expense-tracker-01.png) | ![Dashboard Page](./extras/screenshots/ai-expense-tracker-02.png) |
+| ![Landing Page](./extras/screenshots/ai-expense-tracker-01.png) | ![Dashboard](./extras/screenshots/ai-expense-tracker-02.png) |
 
----
+## Features
 
-## ✨ Features
+- **Natural-language logging**: add transactions by typing a sentence instead of filling a form.
+- **Dashboard**: live balance, monthly spending trend, category breakdown and recent transactions.
+- **AI assistant**: chat about your finances ("Where did I spend most?", "What is my daily burn?").
+- **AI insights**: automatically generated observations about your spending.
+- **Accounts and cards**: manage bank accounts, debit and credit cards, and a cash balance separately.
+- **Transactions**: income, expense and transfers, with filtering and pagination.
+- **Onboarding flow**: set preferences, cash balance and accounts on first login.
+- **Responsive dark UI**: desktop sidebar and a mobile navigation drawer.
 
-- **Natural Language Logging**: Add transactions effortlessly by typing natural sentences (e.g., *"I spent 200 rs on Blinkit"*).
-- **Real-Time Dashboard**: Immediate balance, spend trends, and category distribution updates.
-- **AI Financial Assistant**: Interactive chat widget for answering spending queries, daily burn rates, and financial advice.
-- **Account & Card Management**: Track bank accounts, debit/credit cards, and cash balances independently.
-- **Responsive Design**: Modern dark theme with desktop sidebar and mobile navigation drawer.
+## Tech Stack
 
----
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS 4, Lucide icons |
+| Language | TypeScript |
+| State | Zustand |
+| Forms and validation | React Hook Form, Zod |
+| Backend | Spring Boot, PostgreSQL, Flyway, JWT (see the backend repo) |
+| AI | Groq API through Spring AI |
 
-## 🛠️ Tech Stack
+## Prerequisites
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Library**: React 19
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **State Management**: Zustand
-- **Forms & Validation**: React Hook Form, Zod
-- **Icons**: Lucide React
+- **Node.js 20.9 or newer** and npm
+- The **SpendAI backend** running locally or deployed:
+  [ai-expense-tracker-be](https://github.com/YOUR_USERNAME/ai-expense-tracker-be)
 
----
+## Getting Started
 
-## 🚀 Getting Started
-
-### 1. Clone the repository and install dependencies
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/YOUR_USERNAME/ai-expense-tracker-fe.git
+cd ai-expense-tracker-fe
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 2. Configure the environment
 
-Create a `.env.local` file in the root directory:
+Create a `.env.local` file in the project root:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8080/api
 ```
 
-### 3. Run Development Server
+If you leave this out, the app falls back to `http://localhost:8080/api`.
+
+### 3. Start the backend
+
+Follow the setup steps in the backend README. The API must be reachable at the URL above.
+
+### 4. Run the app
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000), register an account and complete onboarding.
+
+> The backend only allows requests from `http://localhost:3000` by default (CORS), so keep the dev server on that port.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Run ESLint |
+
+## Project Structure
+
+```
+app/           Routes: auth, onboarding, dashboard (transactions, analytics, settings)
+components/    UI components grouped by feature
+service/       API client and per-feature service modules
+store/         Zustand stores (auth, dashboard)
+types/         TypeScript DTOs
+validations/   Zod schemas
+proxy.ts       Route protection and redirects based on auth state
+```
+
+## Deployment
+
+The frontend deploys to [Vercel](https://vercel.com). Set one environment variable in the project settings:
+
+```env
+NEXT_PUBLIC_API_URL=https://your-backend-url/api
+```
+
+On the backend, set `APP_URL` to the exact URL of the deployed frontend so CORS allows it.
+
+## Acknowledgements
+
+Based on the open-source SpendAI tutorial project by its original author. Add a link to the original repository or video here.
