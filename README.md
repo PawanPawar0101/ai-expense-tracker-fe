@@ -2,6 +2,10 @@
 
 SpendAI is a full-stack personal finance app. Log expenses in plain English, track every account and card in one place, and ask an AI assistant questions about your spending.
 
+**Live demo:** https://ai-expense-tracker-fe-zeta.vercel.app
+
+> The first load can take about a minute while the free backend wakes up.
+
 > **Example:** type *"I spent 200 rs on Blinkit"* and SpendAI parses the amount, merchant and category and records the transaction for you.
 
 ## Screenshots
@@ -37,14 +41,14 @@ SpendAI is a full-stack personal finance app. Log expenses in plain English, tra
 
 - **Node.js 20.9 or newer** and npm
 - The **SpendAI backend** running locally or deployed:
-  [ai-expense-tracker-be](https://github.com/YOUR_USERNAME/ai-expense-tracker-be)
+  [ai-expense-tracker-be](https://github.com/PawanPawar0101/ai-expense-tracker-be)
 
 ## Getting Started
 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-expense-tracker-fe.git
+git clone https://github.com/PawanPawar0101/ai-expense-tracker-fe.git
 cd ai-expense-tracker-fe
 npm install
 ```
@@ -96,14 +100,14 @@ proxy.ts       Route protection and redirects based on auth state
 
 ## Deployment
 
-The frontend deploys to [Vercel](https://vercel.com). Set one environment variable in the project settings:
+The frontend is deployed on [Vercel](https://vercel.com). Set one environment variable in the project settings:
 
 ```env
-NEXT_PUBLIC_API_URL=https://your-backend-url/api
+NEXT_PUBLIC_API_URL=https://ai-expense-tracker-be-qz4q.onrender.com/api
 ```
 
-On the backend, set `APP_URL` to the exact URL of the deployed frontend so CORS allows it.
+The backend runs on [Render](https://render.com) with a [Neon](https://neon.com) Postgres database. On the backend, set `APP_URL` to the exact URL of the deployed frontend (no trailing slash) so CORS allows it.
 
 ## Acknowledgements
 
-Based on the open-source SpendAI tutorial project by its original author. Add a link to the original repository or video here.
+Based on the open-source SpendAI tutorial project by Coding Streams.
